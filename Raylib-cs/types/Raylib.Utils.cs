@@ -112,6 +112,13 @@ public static unsafe partial class Raylib
         return IsFileExtension(str1.AsPointer(), str2.AsPointer());
     }
 
+    /// <summary>Check if file path (file or directory) is hidden by OS</summary>
+    public static CBool IsFileHidden(string filePath)
+    {
+        using AnsiBuffer pathBuffer = filePath.ToAnsiBuffer();
+        return IsFileHidden(pathBuffer.AsPointer());
+    }
+
     /// <summary>Get file modification time (last write time)</summary>
     public static long GetFileModTime(string fileName)
     {
@@ -724,7 +731,7 @@ public static unsafe partial class Raylib
     }
 
     /// <summary>Modify image color: contrast (-100 to 100)</summary>
-    public static void ImageColorContrast(ref Image image, float contrast)
+    public static void ImageColorContrast(ref Image image, int contrast)
     {
         fixed (Image* p = &image)
         {
@@ -811,6 +818,18 @@ public static unsafe partial class Raylib
         }
     }
 
+    /// <summary>Draw a lines sequence within an image</summary>
+    public static void ImageDrawLineStrip(ref Image dst, Vector2[] points, Color color)
+    {
+        fixed (Image* imagePtr = &dst)
+        {
+            fixed (Vector2* vec2Ptr = points)
+            {
+                ImageDrawLineStrip(imagePtr, vec2Ptr, points.Length, color);
+            }
+        }
+    }
+
     /// <summary>Draw circle within an image</summary>
     public static void ImageDrawCircle(ref Image dst, int centerX, int centerY, int radius, Color color)
     {
@@ -847,6 +866,15 @@ public static unsafe partial class Raylib
         }
     }
 
+    /// <summary>Draw a gradient-filled circle within an image</summary>
+    public static void ImageDrawCircleGradient(ref Image dst, Vector2 center, float radius, Color inner, Color outer)
+    {
+        fixed (Image* p = &dst)
+        {
+            ImageDrawCircleGradient(p, center, radius, inner, outer);
+        }
+    }
+
     /// <summary>Draw rectangle within an image</summary>
     public static void ImageDrawRectangle(ref Image dst, int posX, int posY, int width, int height, Color color)
     {
@@ -874,12 +902,46 @@ public static unsafe partial class Raylib
         }
     }
 
-    /// <summary>Draw rectangle lines within an image</summary>
-    public static void ImageDrawRectangleLines(ref Image dst, Rectangle rec, int thick, Color color)
+    /// <summary>Draw a color-filled rectangle with pro parameters within an image</summary>
+    public static void ImageDrawRectanglePro(ref Image dst, Rectangle rec, Vector2 origin, float rotation, Color color)
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawRectangleLines(p, rec, thick, color);
+            ImageDrawRectanglePro(p, rec, origin, rotation, color);
+        }
+    }
+
+    /// <summary>Draw rectangle lines within an image</summary>
+    public static void ImageDrawRectangleLines(ref Image dst, int posX, int posY, int width, int height, Color color)
+    {
+        fixed (Image* p = &dst)
+        {
+            ImageDrawRectangleLines(p, posX, posY, width, height, color);
+        }
+    }
+
+    /// <summary>Draw rectangle lines within an image with line thickness</summary>
+    public static void ImageDrawRectangleLinesEx(ref Image dst, Rectangle rec, int thick, Color color)
+    {
+        fixed (Image* p = &dst)
+        {
+            ImageDrawRectangleLinesEx(p, rec, thick, color);
+        }
+    }
+
+    /// <summary>Draw rectangle with gradient colors within an image, counter-clockwise color order</summary>
+    public static void ImageDrawRectangleGradientEx(
+        ref Image dst,
+        Rectangle rec,
+        Color col1,
+        Color col2,
+        Color col3,
+        Color col4
+    )
+    {
+        fixed (Image* p = &dst)
+        {
+            ImageDrawRectangleGradientEx(p, rec, col1, col2, col3, col4);
         }
     }
 
@@ -893,12 +955,19 @@ public static unsafe partial class Raylib
     }
 
     /// <summary>Draw triangle with interpolated colors within an image</summary>
-    public static void ImageDrawTriangleEx(ref Image dst, Vector2 v1, Vector2 v2, Vector2 v3, Color c1, Color c2,
-        Color c3)
+    public static void ImageDrawTriangleGradient(
+        ref Image dst,
+        Vector2 v1,
+        Vector2 v2,
+        Vector2 v3,
+        Color c1,
+        Color c2,
+        Color c3
+    )
     {
         fixed (Image* p = &dst)
         {
-            ImageDrawTriangleEx(p, v1, v2, v3, c1, c2, c3);
+            ImageDrawTriangleGradient(p, v1, v2, v3, c1, c2, c3);
         }
     }
 
@@ -935,12 +1004,54 @@ public static unsafe partial class Raylib
         }
     }
 
-    /// <summary>Draw a source image within a destination image (tint applied to source)</summary>
-    public static void ImageDraw(ref Image dst, Image src, Rectangle srcRec, Rectangle dstRec, Color tint)
+    /// <summary>Draw an image within an image</summary>
+    public static void ImageDrawImage(ref Image dst, Image src, int posX, int posY, Color tint)
     {
         fixed (Image* p = &dst)
         {
-            ImageDraw(p, src, srcRec, dstRec, tint);
+            ImageDrawImage(p, src, posX, posY, tint);
+        }
+    }
+
+    /// <summary>Draw an image with scaling and rotation within an image</summary>
+    public static void ImageDrawImageEx(
+        ref Image dst,
+        Image src,
+        Vector2 position,
+        float rotation,
+        float scale,
+        Color tint
+    )
+    {
+        fixed (Image* p = &dst)
+        {
+            ImageDrawImageEx(p, src, position, rotation, scale, tint);
+        }
+    }
+
+    /// <summary>Draw a part of an image defined by a rectangle within an image</summary>
+    public static void ImageDrawImageRec(ref Image dst, Image src, Rectangle srcRec, Vector2 position, Color tint)
+    {
+        fixed (Image* p = &dst)
+        {
+            ImageDrawImageRec(p, src, srcRec, position, tint);
+        }
+    }
+
+    /// <summary>Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image</summary>
+    public static void ImageDrawImagePro(
+        ref Image dst,
+        Image src,
+        Rectangle srcRec,
+        Rectangle dstRec,
+        Vector2 origin,
+        float rotation,
+        Color tint
+    )
+    {
+        fixed (Image* p = &dst)
+        {
+            ImageDrawImagePro(p, src, srcRec, dstRec, origin, rotation, tint);
         }
     }
 
@@ -969,6 +1080,26 @@ public static unsafe partial class Raylib
         fixed (Image* p = &dst)
         {
             ImageDrawTextEx(p, font, str1.AsPointer(), position, fontSize, spacing, color);
+        }
+    }
+
+    /// <summary>Draw text using Font and pro parameters (rotation)</summary>
+    public static void ImageDrawTextPro(
+        ref Image dst,
+        Font font,
+        string text,
+        Vector2 position,
+        Vector2 origin,
+        float rotation,
+        float fontSize,
+        float spacing,
+        Color tint
+    )
+    {
+        using Utf8Buffer str1 = text.ToUtf8Buffer();
+        fixed (Image* p = &dst)
+        {
+            ImageDrawTextPro(p, font, str1.AsPointer(), position, origin, rotation, fontSize, spacing, tint);
         }
     }
 
@@ -1769,18 +1900,32 @@ public static unsafe partial class Raylib
         return Utf8StringUtils.GetUTF8String(GetApplicationDirectory());
     }
 
-    /// <summary>Change working directory, return true on success</summary>
-    public static CBool ChangeDirectory(string dirPath)
+    /// <summary>Change working directory, returns 0 on success</summary>
+    public static int ChangeDirectory(string dirPath)
     {
         using AnsiBuffer dirBuffer = dirPath.ToAnsiBuffer();
         return ChangeDirectory(dirBuffer.AsPointer());
     }
 
-    /// <summary>Check if a given path is a file or a directory</summary>
+    /// <summary>Check if provided path points to a file</summary>
     public static CBool IsPathFile(string path)
     {
         using AnsiBuffer pathBuffer = path.ToAnsiBuffer();
         return IsPathFile(pathBuffer.AsPointer());
+    }
+
+    /// <summary>Check if provided path points to a directory</summary>
+    public static CBool IsPathDirectory(string path)
+    {
+        using AnsiBuffer pathBuffer = path.ToAnsiBuffer();
+        return IsPathDirectory(pathBuffer.AsPointer());
+    }
+
+    /// <summary>Check if provided path is an absolute path</summary>
+    public static CBool IsPathAbsolute(string path)
+    {
+        using AnsiBuffer pathBuffer = path.ToAnsiBuffer();
+        return IsPathAbsolute(pathBuffer.AsPointer());
     }
 
     /// <summary>Load directory filepaths</summary>

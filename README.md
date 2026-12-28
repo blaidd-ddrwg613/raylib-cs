@@ -10,17 +10,17 @@ C# bindings for raylib, a simple and easy-to-use library to learn video games pr
 [![GitHub stars](https://img.shields.io/github/stars/raylib-cs/raylib-cs?style=social)](https://github.com/raylib-cs/raylib-cs/stargazers)
 [![Build](https://github.com/raylib-cs/raylib-cs/workflows/Build/badge.svg)](https://github.com/raylib-cs/raylib-cs/actions?query=workflow%3ABuild)
 
-Raylib-cs targets net8.0, net10.0 and uses the [official 6.0 release](https://github.com/raysan5/raylib/releases/tag/6.0)
+Raylib-cs targets net8.0, net10.0 and uses the [official 6.2 release](https://github.com/raysan5/raylib/releases/tag/6.2)
 to build the native libraries.
 
-### Version 8.1.0 of Raylib-cs supports the following runtimes:
+### Version 8.2.0 of Raylib-cs supports the following runtimes:
 
-- **browser-wasm** *(raylib-6.0_webassembly)* 🆕
-- **linux-x64** *(raylib-6.0_linux_amd64)*
-- **osx-arm64** *(raylib-6.0_macos)*
-- **osx-x64** *(raylib-6.0_macos)*
-- **win-x64** *(raylib-6.0_win64_msvc16)*
-- **win-x86** *(raylib-6.0_win32_msvc16)*
+- **browser-wasm** *(raylib-6.2_webassembly)* 🆕
+- **linux-x64** *(raylib-6.2_linux_amd64)*
+- **osx-arm64** *(raylib-6.2_macos)*
+- **osx-x64** *(raylib-6.2_macos)*
+- **win-x64** *(raylib-6.2_win64_msvc16)*
+- **win-x86** *(raylib-6.2_win32_msvc16)*
 
 The following frameworks are deprecated (fall back to Version 7.x if required):
 
@@ -69,7 +69,7 @@ Automatic:
 
 Manual:
 
-1. Download or build the native libraries for the platforms you want using the [official 6.0 release](https://github.com/raysan5/raylib/releases/tag/6.0). **NOTE: the MSVC version is required for Windows platforms**.
+1. Download or build the native libraries for the platforms you want using the [official 6.2 release](https://github.com/raysan5/raylib/releases/tag/6.2). **NOTE: the MSVC version is required for Windows platforms**.
 
 2. Set up the native libraries, so they are in the same directory as the executable/can be found in the [search path](https://www.mono-project.com/docs/advanced/pinvoke/).
 

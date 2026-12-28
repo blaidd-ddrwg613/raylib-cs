@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <TargetRaylibTag>6.0</TargetRaylibTag>
+    <TargetRaylibTag>6.2</TargetRaylibTag>
     <Version>$(RaylibCsVersion)</Version>
     <PackageVersion>$(RaylibCsVersion)</PackageVersion>
   </PropertyGroup>

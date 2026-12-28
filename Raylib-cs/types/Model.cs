@@ -41,7 +41,7 @@ public unsafe struct ModelSkeleton
     /// <summary>
     /// Number of bones
     /// </summary>
-    public int BoneCount;
+    public uint BoneCount;
 
     /// <summary>
     /// Bones information (skeleton)
@@ -55,22 +55,22 @@ public unsafe struct ModelSkeleton
 
     public Span<Transform> BindPoseAsSpan()
     {
-        if (BindPose == null || BoneCount <= 0)
+        if (BindPose == null || BoneCount == 0)
         {
             return Span<Transform>.Empty;
         }
 
-        return new Span<Transform>(BindPose, BoneCount);
+        return new Span<Transform>(BindPose, (int)BoneCount);
     }
 
     public Span<BoneInfo> BonesAsSpan()
     {
-        if (Bones == null || BoneCount <= 0)
+        if (Bones == null || BoneCount == 0)
         {
             return Span<BoneInfo>.Empty;
         }
 
-        return new Span<BoneInfo>(Bones, BoneCount);
+        return new Span<BoneInfo>(Bones, (int)BoneCount);
     }
 }
 
@@ -173,12 +173,12 @@ public unsafe struct Model
     /// </summary>
     public Span<Transform> CurrentPoseAsSpan()
     {
-        if (CurrentPose == null || Skeleton.BoneCount <= 0)
+        if (CurrentPose == null || Skeleton.BoneCount == 0)
         {
             return Span<Transform>.Empty;
         }
 
-        return new Span<Transform>(CurrentPose, Skeleton.BoneCount);
+        return new Span<Transform>(CurrentPose, (int)Skeleton.BoneCount);
     }
 
     /// <summary>
@@ -186,12 +186,12 @@ public unsafe struct Model
     /// </summary>
     public Span<Matrix4x4> BoneMatricesAsSpan()
     {
-        if (BoneMatrices == null || Skeleton.BoneCount <= 0)
+        if (BoneMatrices == null || Skeleton.BoneCount == 0)
         {
             return Span<Matrix4x4>.Empty;
         }
 
-        return new Span<Matrix4x4>(BoneMatrices, Skeleton.BoneCount);
+        return new Span<Matrix4x4>(BoneMatrices, (int)Skeleton.BoneCount);
     }
 }
 
@@ -209,7 +209,7 @@ public unsafe struct ModelAnimation
     /// <summary>
     /// Number of bones
     /// </summary>
-    public readonly int BoneCount;
+    public readonly uint BoneCount;
 
     /// <summary>
     /// Number of animation key frames
@@ -234,7 +234,7 @@ public unsafe struct ModelAnimation
 
         var pose = KeyframePoses[frame];
 
-        if (pose == null || BoneCount <= 0)
+        if (pose == null || BoneCount == 0)
         {
             return Span<Transform>.Empty;
         }

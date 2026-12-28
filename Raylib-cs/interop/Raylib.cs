@@ -19,7 +19,7 @@ public static unsafe partial class Raylib
     /// </summary>
     public const string NativeLibName = "raylib";
 
-    public const string RAYLIB_VERSION = "6.0";
+    public const string RAYLIB_VERSION = "6.2";
 
     public const float DEG2RAD = MathF.PI / 180.0f;
     public const float RAD2DEG = 180.0f / MathF.PI;
@@ -867,6 +867,11 @@ public static unsafe partial class Raylib
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial CBool IsFileExtension(sbyte* fileName, sbyte* ext);
 
+    /// <summary>Check if file path (file or directory) is hidden by OS</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial CBool IsFileHidden(sbyte* filePath);
+
     /// <summary>Get file length in bytes</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -917,15 +922,25 @@ public static unsafe partial class Raylib
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial int MakeDirectory(sbyte* dirPath);
 
-    /// <summary>Change working directory, return true on success</summary>
+    /// <summary>Change working directory, returns 0 on success</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    public static partial CBool ChangeDirectory(sbyte* dirPath);
+    public static partial int ChangeDirectory(sbyte* dirPath);
 
-    /// <summary>Check if a given path is a file or a directory</summary>
+    /// <summary>Check if provided path points to a file</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial CBool IsPathFile(sbyte* path);
+
+    /// <summary>Check if provided path points to a directory</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial CBool IsPathDirectory(sbyte* path);
+
+    /// <summary>Check if provided path is an absolute path</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial CBool IsPathAbsolute(sbyte* path);
 
     /// <summary>Check if fileName is valid for the platform/OS</summary>
     [LibraryImport(NativeLibName)]
@@ -1519,6 +1534,19 @@ public static unsafe partial class Raylib
         Color color
     );
 
+    /// <summary>Draw circle sector outline with thickness</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void DrawCircleSectorLinesEx(
+        Vector2 center,
+        float radius,
+        float startAngle,
+        float endAngle,
+        int segments,
+        float thick,
+        Color color
+    );
+
     /// <summary>Draw circle outline</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -1528,6 +1556,11 @@ public static unsafe partial class Raylib
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial void DrawCircleLinesV(Vector2 center, float radius, Color color);
+
+    /// <summary>Draw circle outline with line thickness</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void DrawCircleLinesEx(Vector2 center, float radius, float thick, Color color);
 
     /// <summary>Draw ellipse</summary>
     [LibraryImport(NativeLibName)]
@@ -1548,6 +1581,11 @@ public static unsafe partial class Raylib
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial void DrawEllipseLinesV(Vector2 center, float radiusH, float radiusV, Color color);
+
+    /// <summary>Draw ellipse outline with line thickness</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void DrawEllipseLinesEx(Vector2 center, float radiusH, float radiusV, float thick, Color color);
 
     /// <summary>Draw ring</summary>
     [LibraryImport(NativeLibName)]
@@ -1572,6 +1610,20 @@ public static unsafe partial class Raylib
         float startAngle,
         float endAngle,
         int segments,
+        Color color
+    );
+
+    /// <summary>Draw ring outline with line thickness</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void DrawRingLinesEx(
+        Vector2 center,
+        float innerRadius,
+        float outerRadius,
+        float startAngle,
+        float endAngle,
+        int segments,
+        float thick,
         Color color
     );
 
@@ -1666,15 +1718,25 @@ public static unsafe partial class Raylib
         Color color
     );
 
-    /// <summary>Draw a color-filled triangle (vertex in counter-clockwise order!)</summary>
+    /// <summary>Draw a color-filled triangle, counter-clockwise vertex order</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial void DrawTriangle(Vector2 v1, Vector2 v2, Vector2 v3, Color color);
 
-    /// <summary>Draw triangle outline (vertex in counter-clockwise order!)</summary>
+    /// <summary>Draw triangle with interpolated colors, counter-clockwise vertex/color order</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void DrawTriangleGradient(Vector2 v1, Vector2 v2, Vector2 v3, Color c1, Color c2, Color c3);
+
+    /// <summary>Draw triangle outline, counter-clockwise vertex order</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial void DrawTriangleLines(Vector2 v1, Vector2 v2, Vector2 v3, Color color);
+
+    /// <summary>Draw triangle outline with line thickness, counter-clockwise vertex order</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void DrawTriangleLinesEx(Vector2 v1, Vector2 v2, Vector2 v3, float thick, Color color);
 
     /// <summary>Draw a triangle fan defined by points (first vertex is the center)</summary>
     [LibraryImport(NativeLibName)]
@@ -1780,7 +1842,7 @@ public static unsafe partial class Raylib
     /// <summary>Get (evaluate) spline point: Quadratic Bezier</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    public static partial Vector2 GetSplinePointBezierQuad(Vector2 p1, Vector2 c2, Vector2 p3, float t);
+    public static partial Vector2 GetSplinePointBezierQuadratic(Vector2 p1, Vector2 c2, Vector2 p3, float t);
 
     /// <summary>Get (evaluate) spline point: Cubic Bezier</summary>
     [LibraryImport(NativeLibName)]
@@ -2147,7 +2209,7 @@ public static unsafe partial class Raylib
     /// <summary>Modify image color: contrast (-100 to 100)</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    public static partial void ImageColorContrast(Image* image, float contrast);
+    public static partial void ImageColorContrast(Image* image, int contrast);
 
     /// <summary>Modify image color: brightness (-255 to 255)</summary>
     [LibraryImport(NativeLibName)]
@@ -2230,6 +2292,11 @@ public static unsafe partial class Raylib
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial void ImageDrawLineEx(Image* dst, Vector2 start, Vector2 end, int thick, Color color);
 
+    /// <summary>Draw a lines sequence within an image</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void ImageDrawLineStrip(Image* dst, Vector2* points, int pointCount, Color color);
+
     /// <summary>Draw circle within an image</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -2249,6 +2316,11 @@ public static unsafe partial class Raylib
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial void ImageDrawCircleLinesV(Image* dst, Vector2 center, int radius, Color color);
+
+    /// <summary>Draw a gradient-filled circle within an image</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void ImageDrawCircleGradient(Image* dst, Vector2 center, float radius, Color inner, Color outer);
 
     /// <summary>Draw rectangle within an image</summary>
     [LibraryImport(NativeLibName)]
@@ -2272,10 +2344,39 @@ public static unsafe partial class Raylib
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial void ImageDrawRectangleRec(Image* dst, Rectangle rec, Color color);
 
+    /// <summary>Draw a color-filled rectangle with pro parameters within an image</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void ImageDrawRectanglePro(Image* dst, Rectangle rec, Vector2 origin, float rotation, Color color);
+
     /// <summary>Draw rectangle lines within an image</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    public static partial void ImageDrawRectangleLines(Image* dst, Rectangle rec, int thick, Color color);
+    public static partial void ImageDrawRectangleLines(
+        Image* dst,
+        int posX,
+        int posY,
+        int width,
+        int height,
+        Color color
+    );
+
+    /// <summary>Draw rectangle lines within an image with line thickness</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void ImageDrawRectangleLinesEx(Image* dst, Rectangle rec, int thick, Color color);
+
+    /// <summary>Draw rectangle with gradient colors within an image, counter-clockwise color order</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void ImageDrawRectangleGradientEx(
+        Image* dst,
+        Rectangle rec,
+        Color col1,
+        Color col2,
+        Color col3,
+        Color col4
+    );
 
     /// <summary>Draw triangle within an image</summary>
     [LibraryImport(NativeLibName)]
@@ -2285,7 +2386,7 @@ public static unsafe partial class Raylib
     /// <summary>Draw triangle with interpolated colors within an image</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    public static partial void ImageDrawTriangleEx(Image* dst, Vector2 v1, Vector2 v2, Vector2 v3, Color c1, Color c2, Color c3);
+    public static partial void ImageDrawTriangleGradient(Image* dst, Vector2 v1, Vector2 v2, Vector2 v3, Color c1, Color c2, Color c3);
 
     /// <summary>Draw triangle outline within an image</summary>
     [LibraryImport(NativeLibName)]
@@ -2302,10 +2403,40 @@ public static unsafe partial class Raylib
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial void ImageDrawTriangleStrip(Image* dst, Vector2* points, int pointCount, Color color);
 
-    /// <summary>Draw a source image within a destination image (tint applied to source)</summary>
+    /// <summary>Draw an image within an image</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    public static partial void ImageDraw(Image* dst, Image src, Rectangle srcRec, Rectangle dstRec, Color tint);
+    public static partial void ImageDrawImage(Image* dst, Image src, int posX, int posY, Color tint);
+
+    /// <summary>Draw an image with scaling and rotation within an image</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void ImageDrawImageEx(
+        Image* dst,
+        Image src,
+        Vector2 position,
+        float rotation,
+        float scale,
+        Color tint
+    );
+
+    /// <summary>Draw a part of an image defined by a rectangle within an image</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void ImageDrawImageRec(Image* dst, Image src, Rectangle srcRec, Vector2 position, Color tint);
+
+    /// <summary>Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void ImageDrawImagePro(
+        Image* dst,
+        Image src,
+        Rectangle srcRec,
+        Rectangle dstRec,
+        Vector2 origin,
+        float rotation,
+        Color tint
+    );
 
     /// <summary>Draw text (using default font) within an image (destination)</summary>
     [LibraryImport(NativeLibName)]
@@ -2320,6 +2451,21 @@ public static unsafe partial class Raylib
         Font font,
         sbyte* text,
         Vector2 position,
+        float fontSize,
+        float spacing,
+        Color tint
+    );
+
+    /// <summary>Draw text using Font and pro parameters (rotation)</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial void ImageDrawTextPro(
+        Image* dst,
+        Font font,
+        sbyte* text,
+        Vector2 position,
+        Vector2 origin,
+        float rotation,
         float fontSize,
         float spacing,
         Color tint
@@ -2348,6 +2494,11 @@ public static unsafe partial class Raylib
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
     public static partial RenderTexture2D LoadRenderTexture(int width, int height);
+
+    /// <summary>Load texture for rendering (framebuffer), with specific format</summary>
+    [LibraryImport(NativeLibName)]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    public static partial RenderTexture2D LoadRenderTextureEx(int width, int height, PixelFormat format);
 
     /// <summary>Check if a texture is valid (loaded in GPU)</summary>
     [LibraryImport(NativeLibName)]
@@ -2991,7 +3142,7 @@ public static unsafe partial class Raylib
         float radiusTop,
         float radiusBottom,
         float height,
-        int slices,
+        int sides,
         Color color
     );
 
@@ -3015,7 +3166,7 @@ public static unsafe partial class Raylib
         float radiusTop,
         float radiusBottom,
         float height,
-        int slices,
+        int sides,
         Color color
     );
 
@@ -3038,8 +3189,8 @@ public static unsafe partial class Raylib
         Vector3 startPos,
         Vector3 endPos,
         float radius,
-        int slices,
         int rings,
+        int slices,
         Color color
     );
 
@@ -3050,8 +3201,8 @@ public static unsafe partial class Raylib
         Vector3 startPos,
         Vector3 endPos,
         float radius,
-        int slices,
         int rings,
+        int slices,
         Color color
     );
 
@@ -3468,7 +3619,7 @@ public static unsafe partial class Raylib
     /// <summary>Update sound buffer with new data</summary>
     [LibraryImport(NativeLibName)]
     [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    public static partial void UpdateSound(Sound sound, void* data, int sampleCount);
+    public static partial void UpdateSound(Sound sound, void* data, int frameCount);
 
     /// <summary>Unload wave data</summary>
     [LibraryImport(NativeLibName)]

@@ -1,7 +1,7 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <!-- Default raylib release tag for consumers (Package/ProjectReference) that don't import Build.props. -->
     <PropertyGroup>
-        <TargetRaylibTag Condition="'$(TargetRaylibTag)' == ''">6.0</TargetRaylibTag>
+        <TargetRaylibTag Condition="'$(TargetRaylibTag)' == ''">6.2</TargetRaylibTag>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'browser-wasm'">

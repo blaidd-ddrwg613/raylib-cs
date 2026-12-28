@@ -41,7 +41,7 @@ public partial class ImageDrawing : IExample
 
         // Draw one image over the other with a scaling of 1.5f
         Rectangle src = new(0, 0, cat.Width, cat.Height);
-        ImageDraw(ref parrots, cat, src, new Rectangle(30, 40, cat.Width * 1.5f, cat.Height * 1.5f), Color.White);
+        ImageDrawImagePro(ref parrots, cat, src, new Rectangle(30, 40, cat.Width * 1.5f, cat.Height * 1.5f), Vector2.Zero, 0.0f, Color.White);
         ImageCrop(ref parrots, new Rectangle(0, 50, parrots.Width, parrots.Height - 100)); // Crop resulting image
 
         // Draw on the image with a few image draw methods

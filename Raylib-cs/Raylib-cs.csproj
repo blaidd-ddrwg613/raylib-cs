@@ -36,7 +36,7 @@
     <!-- Import Build Props -->
     <Import Project="./Build.props" Condition="Exists('./Build.props')"/>
     <PropertyGroup Condition="'$(TargetRaylibTag)' == ''">
-        <TargetRaylibTag>6.0</TargetRaylibTag>
+        <TargetRaylibTag>6.2</TargetRaylibTag>
     </PropertyGroup>
 
     <PropertyGroup>
